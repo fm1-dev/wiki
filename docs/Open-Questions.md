@@ -78,7 +78,7 @@ Each entry: **the question**, what we know, and how to find out.
     *How:* a board photo; the AC7911B datasheet's package description.
     *Since (2026-11-28):* the board of one unit (July 2026) has **no separate flash chip** [HW]; the only 8-pin part
     is U12 on the back, by the speaker ([Teardown](Teardown.md)). So the flash is in the package, at least on that
-    unit.
+    unit, which reports the Puya ID `856014`. A `B36014` (UC25HQ80) unit is still to be opened.
 13. **SDRAM in the package?** The hub says the AC7911B comes as AC7911BB with 8 MB of SDRAM inside, or AC7911BA
     with 2 MB. This wiki says there is no external RAM (`0x04000000` absent, [SDK] [RE]). Which variant is on the
     FM-1, and does anything answer at `0x04000000`? *How:* the marking's suffix; a careful read probe from a debug

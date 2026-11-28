@@ -7,7 +7,7 @@ nav_order: 1.5
 # Teardown
 
 How to open an FM-1, and what the board shows. The photos are of one unit, opened on 2026-11-28; its board stamp
-reads July 2026 (below). Everything read off the photos is **[HW]**; what a part *does* is often a guess from where it
+reads July 2026 (below) and its flash reports the Puya ID `856014`. Everything read off the photos is **[HW]**; what a part *does* is often a guess from where it
 sits, and is marked **[?]**. Other units, especially newer ones, may differ: photos of them are welcome
 ([Contributing](Contributing.md)).
 
@@ -83,8 +83,9 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 - **Package (Q11):** LQFP-48, as FM-1-RE said, not QFN-48. The marking on this unit, `C188612-11B8`, differs from
   the two read before (`C156211-11A-B`, `C156211-11B8`), so the first group is likely a lot code. The part name is
   still not printed on the chip.
-- **Flash (Q12):** no separate flash chip on the board; it must be in the package. Which flash ID this unit reports
-  isn't recorded yet.
+- **Flash (Q12):** no separate flash chip on the board; it must be in the package. This unit reports the Puya ID
+  `856014` (M-Flasher's device info), so the in-package flash holds at least for Puya units; a `B36014` (UC25HQ80)
+  unit opened the same way would show whether the newer part moved onto the board.
 - **TRS MIDI (Q14):** there is an optocoupler by the jacks, the standard MIDI-in stage. Whether anything drives the
   jack the other way still needs the traces followed.
 - **Audio converter (Q1):** not settled. U5 and U9 are candidates by their place near the jacks; neither marking
