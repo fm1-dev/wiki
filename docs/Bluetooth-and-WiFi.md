@@ -238,8 +238,10 @@ register reference. Addresses are on [Memory Map](Memory-Map.md).
 - **The Bluetooth engine** is hardware-timed and driven by a control block in SRAM. Its transmit-buffer flag had been
   read with the wrong polarity, "which explained every TX stall seen" (2026-10-08 to 10). The Bluetooth slot clock steps
   backwards during a connection, so the own stack times with TIMER4. **[HW]**
-- **TX power** is a level 0–11; stock uses 6. dBm per level, sensitivity and range are unmeasured. Nothing is known
-  about the antenna. **[RE]** [?]
+- **TX power** is a level 0–11; stock uses 6. dBm per level, sensitivity and range are unmeasured. **[RE]** [?]
+- **The antenna** is a length of red wire soldered to a pad labelled 天线 ("antenna") beside the SoC, lying loose over
+  the board; there is a footprint for a shield can but no can ([Teardown](Teardown.md), one unit, 2026-11-28).
+  Its length and tuning are not measured. **[HW]**
 - **Radio start versus audio:** JieLi's start-up draws about 500 ms of high current, and flash reads during it can
   return corrupted data. fm1-base holds the render for the first second; foma pauses the sound; CTL-1 crashed when its
   synth read samples from flash then (fm1-base `device/radio.c`). **[HW]**

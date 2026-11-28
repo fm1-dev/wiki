@@ -23,6 +23,7 @@ Every technical fact is tagged with where it comes from: **[HW]** measured on a 
 
 **Hardware**
 - [Hardware Overview](docs/Hardware-Overview.md)
+- [Teardown](docs/Teardown.md)
 - [Memory Map](docs/Memory-Map.md)
 - [Clocks and Power](docs/Clocks-and-Power.md)
 - [Pinout](docs/Pinout.md)

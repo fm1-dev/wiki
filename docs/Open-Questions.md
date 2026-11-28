@@ -25,6 +25,9 @@ Each entry: **the question**, what we know, and how to find out.
    sent through the `0x12E00` block (ALNK0), with set-up code configuring PC0, PC1, PC2 and PC6, while its overview still
    says "internal audio DAC". So stock firmware likely uses the same output as the open firmwares; the part on the
    other end is still unknown ([Audio Output](Audio-Output.md#what-m-vaves-own-firmware-uses)).
+   *Since (2026-11-28):* a unit opened for this wiki shows two unidentified parts by the jacks, U5 (no readable
+   marking, 16 leads) and U9 (MSOP-10, `344C`); either may be the converter or a headphone amplifier. The TNFM mod's
+   C98–C102 sit right beside the SoC ([Teardown](Teardown.md)).
    *How:* a board photo with the part number; a datasheet; probe the lines.
 2. **The true sample rate.** Open firmwares assume 44,100 Hz; FM-1-RE reports the stock audio server at 44,118 Hz.
    Is the rate the same under 360 and 320 MHz? *How:* record a long sine from the FM-1 and measure its frequency
@@ -67,9 +70,15 @@ Each entry: **the question**, what we know, and how to find out.
     marking `JL C156211-11A-B`, from board photos; mvave-fm1 repeats AC7911B. FM-1-RE reads its unit's marking as
     `C156211-11B8`, **LQFP48** (`docs/01-firmware-analysis.md`), against the hub's QFN-48. *How:* a sharp photo of
     the marking and the package's leads.
+    *Since (2026-11-28):* the package is **LQFP-48** [HW]: gull-wing leads, 12 a side, on a unit opened for this wiki.
+    Its marking reads `C188612-11B8`, so the first group differs from unit to unit (a lot code); no part name is
+    printed ([Teardown](Teardown.md)). The exact part is still open.
 12. **Where the flash is.** The hub says the Puya P25Q80H die is inside the SoC package (SiP), on PD0–PD6;
     felucca-bsp's experimental notes speak of replacing "the stock SOIC-8". Is there an 8-pin flash on the board?
     *How:* a board photo; the AC7911B datasheet's package description.
+    *Since (2026-11-28):* the board of one unit (July 2026) has **no separate flash chip** [HW]; the only 8-pin part
+    is U12 on the back, by the speaker ([Teardown](Teardown.md)). So the flash is in the package, at least on that
+    unit.
 13. **SDRAM in the package?** The hub says the AC7911B comes as AC7911BB with 8 MB of SDRAM inside, or AC7911BA
     with 2 MB. This wiki says there is no external RAM (`0x04000000` absent, [SDK] [RE]). Which variant is on the
     FM-1, and does anything answer at `0x04000000`? *How:* the marking's suffix; a careful read probe from a debug
@@ -85,6 +94,9 @@ Each entry: **the question**, what we know, and how to find out.
     map, which it calls the flash's power gate, so the claim doesn't fit the map; `ehn96/dinghy` is still 404. The hub
     now calls the circuit "an input optocoupler/buffer", unsourced. *How, without a photo:* set PH7 as UART1 TX at
     31,250 baud sending a known pattern and probe the jack's tip and ring with nothing plugged in.
+    *Since (2026-11-28):* there is an **optocoupler** (`OCIC P2362`, likely TLP2362-type) next to one of the 3.5 mm
+    jacks [HW], the usual MIDI-in stage ([Teardown](Teardown.md)). Following its traces to the jack and the SoC is the
+    next step.
 36. **The V15 supply voltages.** Two readings disagree. A static reading of V15's code (fc79, fm1-x0x#21) gives
     I/O 3.2 V, VDC14 1.60 V and SYSVDD 1.38 V. m-bootloader's RAM-app probe read I/O 3.5 V, core 1.20 V while V15
     or V16 ran, and saw 3.2 V only from the 016 bootloader until its firmware starts. The two may have been read at
