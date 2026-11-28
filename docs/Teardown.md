@@ -31,7 +31,9 @@ The main board is silkscreened **`DX7 MB V07`**, with `26?620` beside it (partly
 design date). The back carries a printed stamp **`MA 26 07 10`**, likely the production date (2026-07-10), matching
 the battery's own date (2026-07-09).
 
-![Front of the main board](img/teardown/board-front.jpg)
+![Front of the main board, labelled: encoders, MASTER pot, SoC, wire antenna, U2 and U3, U4, buttons, key pads, board name](img/teardown/board-front-labelled.jpg)
+
+*Front of the main board. Labels with a question mark are guesses. [Unlabelled photo](img/teardown/board-front.jpg).*
 
 ### Front side
 
@@ -45,7 +47,7 @@ the battery's own date (2026-07-09).
 | U5 | no readable marking | small 16-lead package beside the jacks, behind ferrites FB84 and FB85; a candidate for the audio converter or headphone amplifier | [HW] [?] |
 | U9 | `344C` / `LYF1` (or similar) | MSOP-10 beside U5 | [HW] [?] |
 | U6 | logo, `CHYu` | SOT-23-6 | [HW] [?] |
-| U4 | `SL5316D` / `6252KD` | 10-lead SOP below the jacks | [HW] [?] |
+| U4 | `SL5316D` / `6252KD` | 10-lead SOP below the jacks. A supplier listing describes an "SL5316" as an **audio power amplifier with a built-in boost** and automatic gain control, without the "D" suffix or the package; if that is this part, U4 drives the speaker. No datasheet found. | [HW] [?] |
 | U2, U3 | no readable marking | two SOP-16s side by side below the SoC, the package of the **74HC595** shift registers the code drives ([Controls](Controls.md)) | [HW] |
 | L1, L2 | `4R7`, `100` | 4.7 µH and 10 µH power inductors (L2 beside the SoC) | [HW] |
 | C98, C99, C100, C102 | — | just right of the SoC. These are the capacitors the hub's TNFM mod cuts "to disconnect the internal DAC" ([Audio Output](Audio-Output.md)); their place, next to the chip, fits that. | [HW] [?] |
@@ -60,7 +62,9 @@ the battery's own date (2026-07-09).
 There is **no 8-pin flash chip** on the front, and no SOIC-8 anywhere near the SoC: that fits the flash being inside
 the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
-![Detail: SoC, crystal, wire antenna, optocoupler, U4, U5, U9](img/teardown/board-detail.jpg)
+![Detail, labelled: SoC, crystal, wire antenna, optocoupler, U4, U5, U6, U9, C98-C102, test pads, jacks, USB-C, power switch](img/teardown/board-detail-labelled.jpg)
+
+*Around the SoC. [Unlabelled photo](img/teardown/board-detail.jpg).*
 
 ### Back side
 
@@ -70,11 +74,13 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 | Battery connector | labelled 电池 ("battery"), pins NTC, 负 (−), 正 (+) | a **three-pin plug**: the battery comes off **without soldering**, and it has a thermistor | [HW] |
 | Speaker connector | J13, labelled 喇叭 ("speaker"), S−, S+ | two-pin plug; twisted red and black pair to the speaker in the back panel | [HW] |
 | Speaker | — | round, about 28 mm, in the back panel | [HW] |
-| U12 | `ACC3610S` / `A5441` (or similar) | SOP-8 next to a 0.1 Ω resistor (R32, `R100`) | [HW] [?] |
+| U12 | `ACC3610S` / `A5441` (or similar; hard to read) | SOP-8 near the USB-C port, next to a 0.1 Ω resistor (R32, `R100`), the kind used to measure current. Perhaps the battery charger or USB power management; no datasheet found under that marking. | [HW] [?] |
 | Capacitors | C111 100 µF 10 V; C112, C113 100 µF 16 V | electrolytics | [HW] |
 | Jacks | J7, J3 | the two 3.5 mm jacks; the USB-C port beside them | [HW] |
 
-![Back of the board: battery, speaker connector, U12](img/teardown/board-back.jpg)
+![Back of the board, labelled: battery and its plug, speaker and its plug, U12, R32, capacitors, jacks, USB-C, date stamp](img/teardown/board-back-labelled.jpg)
+
+*Back of the board. [Unlabelled photo](img/teardown/board-back.jpg).*
 
 ## What this settles, and what it doesn't
 
@@ -89,13 +95,18 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 - **TRS MIDI (Q14):** there is an optocoupler by the jacks, the standard MIDI-in stage. Whether anything drives the
   jack the other way still needs the traces followed.
 - **Audio converter (Q1):** not settled. U5 and U9 are candidates by their place near the jacks; neither marking
-  identifies a part yet.
+  identifies a part yet. If U4 is the speaker amplifier (above), U5 is more likely the headphone side.
+- **To go further** (for someone happy to use a multimeter on an open unit, power off): continuity from U5's pins
+  to the headphone jack, from U4's to the speaker plug's S+ and S−, and from U12's to the USB-C power pin and the
+  battery's +. A close-up of U5 with light at a low angle may show a faint marking.
 
 ## Sources
 
 - Photos and observations: the wiki's owner (sbegueria), one unit opened 2026-11-28. Photos under the wiki's
   [CC BY-SA 4.0](License.md); location data removed.
 - The hidden sixth screw: the same teardown.
+- Labelled photos: drawn on the same photos for this page; positions read by eye.
+- SL5316: a supplier listing ([Alibaba](https://electronics.alibaba.com/supplier/5316-ic-datasheet)), checked 2026-11-28; no maker's datasheet found.
 
 ---
 
