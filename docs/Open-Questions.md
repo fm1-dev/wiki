@@ -249,12 +249,16 @@ Each entry: **the question**, what we know, and how to find out.
     On the SMK-37 the question doesn't arise: it has no backlight pin, and the screen is on whenever the unit is
     (fm1-to-smk37 01 §3, verified).
 42. **The newer panels at 60 MHz.** Dinghy's notes say the newer panels need the display clock at 12 MHz;
-    fm1-base's `lcd_panel` option sends M-VAVE's set-up but keeps 60 MHz ([Display](Display.md)). Do newer panels
-    work at 60 MHz once fully set up? *How:* run fm1-base with `lcd_panel = true` on a newer unit.
+    fm1-base's `lcd_panel` sends M-VAVE's set-up but keeps 60 MHz ([Display](Display.md)). Do newer panels
+    work at 60 MHz once fully set up? *How:* run fm1-base (since 2026-11-29, `lcd_panel` is on by default) on a newer unit.
     *Since:* fm1-base's author: not tried on a newer unit, and the commit that added `lcd_panel` was not run on an
     FM-1 at all. fm1-base sends the whole set-up at the start-up clock and only then raises the clock to 60 MHz for
     the pixels (`device/lcd.c`), so the question is only whether a newer panel takes pixels at 60 MHz (Charles
     Vestal, [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99), 2026-11-27). A report from a `B36014` unit with the newer screen would settle it.
+    *Since (2026-11-29):* leaning yes. h1 0.3.2 went back to the fast clock on every unit after 0.3.1's 12 MHz, with
+    a SAFE setting for a screen that shows noise; fm1-base followed: `lcd_panel` on by default, the fast clock on
+    every FM-1, 12 MHz for `0xB36014` units only with `lcd_slow_newer = true` (9272e82, 4a2b9fa). Both take M-VAVE's
+    set-up to be what the colours need. Still no report from fm1-base on a newer unit (fm1-base#99).
     For the SMK-37's panel, fm1-to-smk37 disagrees with itself: `BAUD` 4, about 12 MHz, verified (01 §3), against
     "the SMK's 20 MHz LCD clock" (10 §5).
 

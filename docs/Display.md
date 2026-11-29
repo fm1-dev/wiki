@@ -63,10 +63,18 @@ coding agents linked from the post).
 
 **[CODE]** These are the values in M-VAVE's own FM1 Open source (`app/board/lcd.inc`, `display_setup[]`), which runs
 the panel at `baud` 4 (12 MHz). M-VAVE's list also sets the window (`2A`, `2B`) and sends `20` (inversion off) early,
-before the final `21`; it has no `01` or `13`. fm1-base sends M-VAVE's set-up with `lcd_panel = true` in `fm1.toml`
-(opt-in, [1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14), 2026-10-28), at the start-up clock,
-then runs the pixels at 60 MHz. It has not been tried on a newer unit (Charles Vestal, [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99),
-2026-11-27): whether a newer panel takes 60 MHz is [Open Questions](Open-Questions.md#display) 42.
+before the final `21`; it has no `01` or `13`. fm1-base sends M-VAVE's set-up, in M-VAVE's order, with `lcd_panel`
+in `fm1.toml`: opt-in from [1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14) (2026-10-28), **on by
+default** since [9272e82](https://github.com/charlesvestal/fm1-base/commit/9272e82) (2026-11-29; an app can still set
+`lcd_panel = false`). It then runs the panel at the fast clock (60 MHz) on every FM-1. Since
+[4a2b9fa](https://github.com/charlesvestal/fm1-base/commit/4a2b9fa) (2026-11-29), `lcd_slow_newer = true` runs units
+with the `0xB36014` flash at M-VAVE's 12 MHz instead; it is off by default because a busy screen takes about three
+times as long to send at 12 MHz. **[CODE]** h1 made the same choice: 0.3.1 ran the newer units at 12 MHz, and 0.3.2
+(2026-11-24) went back to the fast clock on every unit, keeping a SAFE setting for a screen that shows noise or wrong
+colours ([CHANGELOG](https://github.com/jakehandy/h1/blob/v0.3.2/CHANGELOG.md)). So M-VAVE's set-up is what the
+newer panels' colours need, and the slow clock is a fallback. fm1-base has not confirmed the fast clock on a newer
+unit itself (Charles Vestal, [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99), 2026-11-29):
+[Open Questions](Open-Questions.md#display) 42.
 
 **[RE]** M-VAVE's older **V13** does the same: SPI1 with `baud` 4, a 21-command panel set-up table, and drawing
 through two 240×24 strip buffers (11,520 bytes each), with no full-screen framebuffer in RAM (FM-1-RE
@@ -79,7 +87,7 @@ through two 240×24 strip buffers (11,520 bytes each), with no full-screen frame
 | `baud` | Clock | Seen |
 | --- | --- | --- |
 | 4 | 12 MHz | Felucca's original, felucca-bsp's `fm1_lcd.h` default, M-VAVE's FM1 Open, m-bootloader. A 240×72 strip took 23 ms, longer than the panel's 16.7 ms refresh: visible tearing. |
-| 0 | 60 MHz nominal (~44 MHz effective, measured) | Used by several firmwares (fm1-base among them). ST7789 parts are rated to about 62 MHz. **Not for the newer panels:** Dinghy's note says they need 12 MHz, "at least on the `0xB36014` units" (above). |
+| 0 | 60 MHz nominal (~44 MHz effective, measured) | Used by several firmwares (fm1-base among them). ST7789 parts are rated to about 62 MHz. **The newer panels:** Dinghy's note says they need 12 MHz, "at least on the `0xB36014` units"; h1 0.3.2 and fm1-base (2026-11-29) run them at the fast clock once M-VAVE's set-up is sent, with 12 MHz as a fallback (above). [?] |
 
 The LSB changes with the system clock, and every SPI speed with it **[HW]**: 60 MHz at 360 MHz; **53.3 MHz** at the
 320 MHz that M-VAVE's 016 (V16) bootloader hands over, 11% slower (m-bootloader
@@ -125,7 +133,8 @@ peaks. Measure the audio load with your busiest screen showing. See [Performance
 - [Dinghy `docs/NEWER-FM1-SCREEN.md`](https://github.com/zvenson/dinghy/blob/14cda7a/docs/NEWER-FM1-SCREEN.md) and
   `CHANGELOG.md` 0.6.1 (GPL-3.0); credit to Jake Handy ([jakehandy/h1](https://github.com/jakehandy/h1)).
 - [M-VAVE FM1 Open](https://github.com/m-vave/fm1_open) `app/board/lcd.inc` at `4c7496d` (GPL-3.0 with a linking exception).
-- [fm1-base](https://github.com/charlesvestal/fm1-base) `lcd_panel` ([1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14)).
+- [fm1-base](https://github.com/charlesvestal/fm1-base) `lcd_panel` ([1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14); on by default in [9272e82](https://github.com/charlesvestal/fm1-base/commit/9272e82)) and `lcd_slow_newer` ([4a2b9fa](https://github.com/charlesvestal/fm1-base/commit/4a2b9fa)); Charles Vestal, [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99), 2026-11-29.
+- [h1](https://github.com/jakehandy/h1) [CHANGELOG](https://github.com/jakehandy/h1/blob/v0.3.2/CHANGELOG.md) 0.3.1 and 0.3.2 (the screen clock).
 - [FM-1-RE](https://github.com/AL-255/FM-1-RE) `docs/io/08-display.md` §1 (WTFPL; stock V13).
 - [kmplngj/Felucca](https://github.com/kmplngj/Felucca) `docs/display-power-research-2026-10-22.md`, `docs/lcd-backlight-probe.md`, `docs/lcd-colour-ab-2026-10-22.md` (GPL-3.0-only).
 - [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99): Charles Vestal's answers to this wiki (2026-11-27); fm1-base LICENSING.md, DESIGN.md at [e4863fa](https://github.com/charlesvestal/fm1-base/commit/e4863fa).

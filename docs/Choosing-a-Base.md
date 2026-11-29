@@ -120,7 +120,7 @@ The deep page is [fm1-base as a Base](FM1-Base.md). In short:
 - **Without a unit.** A host simulator, a browser emulator and `.rfm1` builds for RemoteFM1 on iOS.
 - **Installing.** Identity `id_prefix` plus the version (default prefix `FM-1_0`). Its own update loader with the fast
   install; an installer page; `fm1_install.py`.
-- **Hardware.** UC25HQ80 since 2026-11-05; the newer screens with `lcd_panel = true`; a microSD card mod with
+- **Hardware.** UC25HQ80 since 2026-11-05; the newer screens (`lcd_panel`, on by default since 2026-11-29); a microSD card mod with
   `sd = true`. FM-1 only.
 
 ### Dinghy

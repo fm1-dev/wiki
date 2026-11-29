@@ -118,14 +118,16 @@ All **[CODE]** from `tools/build.py`'s help text and the README, unless tagged o
 - **Tools for hosts.** The companion services over USB (`companion`, SysEx, `docs/COMPANION.md`); `firmware.json`
   written by every build, for hubs and installers (`docs/FIRMWARE-JSON.md`); backup and restore (`backup`); screen
   mirroring (`mirror`); the headphone switch (`headphones`).
-- **The newer screens.** `lcd_panel = true` sends M-VAVE's own ST7789V set-up after the reset (porch, gate, VCOM, supplies,
-  60 Hz, gammas) ([1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14), 2026-10-28). The display clock
-  stays fm1-base's default, which `device/lcd.c` gives as 60 MHz (about 44 MHz measured): the set-up is sent at the
-  start-up clock, and the clock is raised to 60 MHz only for the pixels. Dinghy's note on the newer panels says they
-  need M-VAVE's 12 MHz as well
-  ([NEWER-FM1-SCREEN.md](https://github.com/zvenson/dinghy/blob/14cda7a/docs/NEWER-FM1-SCREEN.md)). `lcd_panel` has
-  not been tried on a newer unit; the commit that added it was not run on an FM-1 at all (Charles Vestal,
-  [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99), 2026-11-27). **[?]** ([Open Questions](Open-Questions.md#display) 42)
+- **The newer screens.** `lcd_panel` sends M-VAVE's own ST7789V set-up after the reset (porch, gate, VCOM, supplies,
+  60 Hz, gammas), in M-VAVE's order. Added as an option in [1677a14](https://github.com/charlesvestal/fm1-base/commit/1677a14)
+  (2026-10-28), **on by default** since [9272e82](https://github.com/charlesvestal/fm1-base/commit/9272e82) (2026-11-29;
+  an app can still set `lcd_panel = false`). The panel then runs at the fast clock (60 MHz, about 44 MHz measured) on
+  every FM-1. `lcd_slow_newer = true` ([4a2b9fa](https://github.com/charlesvestal/fm1-base/commit/4a2b9fa)) runs units
+  with the `0xB36014` flash at M-VAVE's 12 MHz, as Dinghy's note recommends
+  ([NEWER-FM1-SCREEN.md](https://github.com/zvenson/dinghy/blob/14cda7a/docs/NEWER-FM1-SCREEN.md)); it is off by
+  default because a busy screen takes about three times as long to send, and h1 0.3.2 went back to the fast clock
+  for the same reason. Not yet confirmed on a newer unit by fm1-base itself (Charles Vestal,
+  [fm1-base#99](https://github.com/charlesvestal/fm1-base/issues/99), 2026-11-29). **[?]** ([Open Questions](Open-Questions.md#display) 42)
 - **The newer flash. [HW]** The store, data area, backup and update loader accept the UC25HQ80 (`0xB36014`) since
   2026-11-05. A unit that has an older fm1-base release on such a chip can't install anything itself; felucca-bsp's
   `fm1_rescue.sh` puts stock firmware back once. Still open: units whose protected first 16 KB match neither V15 nor V16
