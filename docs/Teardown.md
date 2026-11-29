@@ -34,9 +34,9 @@ The main board is silkscreened **`DX7 MB V07`**, with `26?620` beside it (partly
 design date). The back carries a printed stamp **`MA 26 07 10`**, likely the production date (2026-07-10), matching
 the battery's own date (2026-07-09).
 
-![Front of the main board, labelled: encoders, MASTER pot, SoC, wire antenna, U2 and U3, U4, buttons, key pads, board name](img/teardown/board-front-labelled.jpg)
+![Front of the main board, labelled: encoders, MASTER pot, SoC, wire antenna, U2 and U3 (74HC595), U4 (speaker amplifier), buttons, key pads, board name](img/teardown/board-front-labelled.jpg)
 
-*Front of the main board. Labels with a question mark are guesses. [Unlabelled photo](img/teardown/board-front.jpg).*
+*Front of the main board. [Unlabelled photo](img/teardown/board-front.jpg).*
 
 ### Front side
 
@@ -65,9 +65,9 @@ the battery's own date (2026-07-09).
 There is **no 8-pin flash chip** on the front, and no SOIC-8 anywhere near the SoC: that fits the flash being inside
 the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
-![Detail, labelled: SoC, crystal, wire antenna, optocoupler, U4, U5, U6, U9, C98-C102, capacitor leads, jacks, USB-C, power switch](img/teardown/board-detail-labelled.jpg)
+![Detail, labelled: SoC, crystal, wire antenna, optocoupler, U4 (SL5316D speaker amplifier), U5 (likely headphone amplifier), U6, U9 (CS4344 DAC), C98-C102, capacitor leads, jacks, USB-C, power switch](img/teardown/board-detail-labelled.jpg)
 
-*Around the SoC. [Unlabelled photo](img/teardown/board-detail.jpg).*
+*Around the SoC. Labels marked "likely" or "disputed" are not settled; see the tables. [Unlabelled photo](img/teardown/board-detail.jpg).*
 
 ### Back side
 
