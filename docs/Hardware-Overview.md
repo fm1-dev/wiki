@@ -33,7 +33,7 @@ What is inside an FM-1, as far as the community knows. Each line has its tag (se
 | Encoders | 7 quadrature encoders in the same matrix. | [HW] |
 | Pots | MASTER on the ADC (PB6). The battery's divider on PB1. | [HW] |
 | LEDs | Key and button LEDs, multiplexed with the matrix columns. | [HW] |
-| Audio | Stereo out through the chip's ALNK0 (I2S) block: PC0 MCLK, PC1 BCLK, PC2 LRCK, PC6 data (felucca-bsp and M-VAVE's FM1 Open). About **44,117.6 Hz**, from the 24 MHz crystal. Whether the converter is inside the chip or a separate codec is disputed: see [Audio Output](Audio-Output.md). | [CODE] [?] |
+| Audio | Stereo out through the chip's ALNK0 (I2S) block: PC0 MCLK, PC1 BCLK, PC2 LRCK, PC6 data (felucca-bsp and M-VAVE's FM1 Open). About **44,117.6 Hz**, from the 24 MHz crystal. The converter is likely a separate **Cirrus Logic CS4344** DAC (U9), identified from the board; the speaker amplifier is U4 (SL5316D); see [Teardown](Teardown.md) and [Audio Output](Audio-Output.md). | [CODE] [HW] [?] |
 | Headphone jack | A switch on PB5: low with headphones in. | [HW] |
 | MIDI | USB-MIDI device (USB 1.1 full speed); TRS MIDI in on UART1 (PH8). | [CODE] |
 | USB | One USB port: device mode normally (stock firmware enumerates as `4C4A:C755`); the chip's mask-ROM download mode for recovery. USB host is possible with external power. | [HW] |

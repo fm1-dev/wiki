@@ -75,11 +75,14 @@ last buffer loops as a buzz. Zero the buffer before flash erases, which run with
 | [FM-1-RE](https://github.com/AL-255/FM-1-RE/blob/main/docs/architecture.md) | "internal audio DAC", the stock firmware running its audio server at **44118 Hz** with 64-sample blocks. Its later audio notes find stock V13's synth sent through the `0x12E00` block, which is ALNK0 here (below). | [RE] |
 | [FM-1 resource hub](https://github.com/aroum/fm1-custom-fw/blob/main/REVERSE_ENGINEERING.md) §1.2 | an **external codec** on I2S: PC0 MCLK, PC1 BCLK, PC2 LRCK, PC6 the codec's power/reset; the chip's own DAC (DACL pin) as an auxiliary line. From board photos and JieLi's reference schematics; no codec part number given. | [?] |
 | The hub's `HARDWARE_MODS.md` (2026-11-18), on the TNFM mod | cutting the output filter capacitors C98, C99, C100, C102 "to disconnect the internal DAC" | [?] |
+| The board ([Teardown](Teardown.md)), 2026-11-28/29 | U9, MSOP-10 marked `344C`, identified by a commenter as a **Cirrus Logic CS4344** I2S DAC (CrystalSplice, r/MVaveFM1); U5, unidentified, likely the headphone amplifier; U4 (SL5316D) the speaker amplifier | [HW] [?] |
 
 Two code sources (felucca-bsp and M-VAVE's own) now agree that **PC6 carries the audio data**, not a codec reset. The
-hub's "PC6 = power/reset" disagrees with both. Whether the converter is on-chip or a separate part is still open:
-no one has given a part number. See [Open Questions](Open-Questions.md). If you know, please add a photo or a
-measurement.
+hub's "PC6 = power/reset" disagrees with both. **Since 2026-11-29 the board points to a separate DAC**: U9 is
+identified as a CS4344, whose four inputs (master clock, bit clock, word clock, data) match PC0, PC1, PC2 and PC6, so
+the converter is likely external and PC6 is its data line. The CS4344 takes no control interface, which fits no
+firmware setting it up. Not yet checked against the datasheet's top marking or by probing; see
+[Open Questions](Open-Questions.md) (Q1). What the TNFM mod's capacitors then belong to is open.
 
 ### What M-VAVE's own firmware uses
 

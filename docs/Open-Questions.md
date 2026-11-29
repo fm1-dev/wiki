@@ -28,7 +28,11 @@ Each entry: **the question**, what we know, and how to find out.
    *Since (2026-11-28):* a unit opened for this wiki shows two unidentified parts by the jacks, U5 (no readable
    marking, 16 leads) and U9 (MSOP-10, `344C`); either may be the converter or a headphone amplifier. The TNFM mod's
    C98–C102 sit right beside the SoC ([Teardown](Teardown.md)).
-   *How:* a board photo with the part number; a datasheet; probe the lines.
+   *Since (2026-11-29):* likely answered. A commenter identifies U9 as a **Cirrus Logic CS4344** I2S DAC
+   (CrystalSplice, r/MVaveFM1); the 10-pin package, the `344C` marking and its four inputs (MCLK, bit clock, LRCK,
+   data = PC0, PC1, PC2, PC6) all fit. That makes the converter external, as Felucca's HAL and the hub said, and PC6
+   the data line, as felucca-bsp and FM1 Open say. U5, unidentified, is likely the headphone amplifier after it.
+   *How to close it:* read U9's marking against the CS4344 datasheet, or probe PC6 to U9's data pin.
 2. **The true sample rate.** Open firmwares assume 44,100 Hz; FM-1-RE reports the stock audio server at 44,118 Hz.
    Is the rate the same under 360 and 320 MHz? *How:* record a long sine from the FM-1 and measure its frequency
    against the computer's clock, under each bootloader.
@@ -80,6 +84,8 @@ Each entry: **the question**, what we know, and how to find out.
     *Since (2026-11-28):* the board of one unit (July 2026) has **no separate flash chip** [HW]; the only 8-pin part
     is U12 on the back, by the speaker ([Teardown](Teardown.md)). So the flash is in the package, at least on that
     unit, which reports the Puya ID `856014`. A `B36014` (UC25HQ80) unit is still to be opened.
+    *Since (2026-11-29):* one owner reports no flash chip on newer boards either (CrystalSplice, r/MVaveFM1); a photo
+    of a `B36014` board would confirm it.
 13. **SDRAM in the package?** The hub says the AC7911B comes as AC7911BB with 8 MB of SDRAM inside, or AC7911BA
     with 2 MB. This wiki says there is no external RAM (`0x04000000` absent, [SDK] [RE]). Which variant is on the
     FM-1, and does anything answer at `0x04000000`? *How:* the marking's suffix; a careful read probe from a debug
