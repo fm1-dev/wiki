@@ -24,7 +24,7 @@ bases compare, see [Choosing a Base](Choosing-a-Base.md).
 | [fm1-base](https://github.com/charlesvestal/fm1-base) (Charles Vestal) | MPL-2.0 | A platform and template on felucca-bsp, with host simulator, browser emulator, BLE MIDI, WiFi, USB audio, velocity and pressure, second core; beta. See [fm1-base as a Base](FM1-Base.md) |
 | [Dinghy](https://github.com/zvenson/dinghy) | GPL-3.0-only | The smallest documented firmware to build on; FM-1 and SMK-37 |
 | [foma](https://github.com/konsumer/foma) | GPL-3.0-only | One C file, Docker, a WebAssembly preview and installer on one page; can also run on M-VAVE's SDK |
-| [fm1-nes](https://github.com/Keitark/fm1-nes) | Apache-2.0; GPL-3.0 parts from fm1-mdx in its USB builds | Source-only integration with JieLi's SDK; app-only updates. No commit since 2026-10-09 |
+| [fm1-nes](https://github.com/Keitark/fm1-nes) | Apache-2.0; GPL-3.0 parts from fm1-mdx in its USB builds | Source-only integration with JieLi's SDK; app-only updates. Dormant since 2026-10-09, apart from provisional UC25HQ80 support (#22, 2026-11-29) |
 | [FM1 Open](https://github.com/m-vave/fm1_open) (M-VAVE) | GPLv3 + SDK linking exception | M-VAVE's open app with a binary engine SDK; builds on Windows only. V14 (2026-10-21); no reply from M-VAVE on issues since 2026-10-24 |
 | [smk37_open](https://github.com/m-vave/smk37_open) (M-VAVE) | as above | The same for the SMK-37 |
 | [Optimist](https://github.com/w0ts/optimist) | GPL-3.0-only | A modular firmware built in the browser from the parts you pick; from SLOOP / Felucca, on fm1-base since 0.4.1 (`docs/RELEASE-0.4.1.md`) |

@@ -184,19 +184,24 @@ The deep page is [fm1-base as a Base](FM1-Base.md). In short:
 
 ### fm1-nes
 
-- **Status.** Dormant: no commit since 2026-10-09, and the author's own pull requests #9 and #11 (2026-10-02) are still
-  open on 2026-11-26. The README calls it experimental.
+- **Status.** Dormant in development: no feature work since 2026-10-09. Pull requests #9 and #11 were closed as
+  already in main (they came in with #13); none are open. On 2026-11-29 the author merged provisional UC25HQ80 support
+  (#22, below). The README calls it experimental (Keitark, [fm1-nes#21](https://github.com/Keitark/fm1-nes/issues/21)).
 - **Licence.** The project's own code is Apache-2.0. The USB audio and serial parts were taken from
   [Keitark/fm1-mdx](https://github.com/Keitark/fm1-mdx) (GPL-3.0), so the serial-only and composite firmware binaries
-  carry GPLv3 terms as a whole ([THIRD_PARTY.md](https://github.com/Keitark/fm1-nes/blob/90d41c5/THIRD_PARTY.md)).
+  carry GPLv3 terms as a whole ([THIRD_PARTY.md](https://github.com/Keitark/fm1-nes/blob/90d41c5/THIRD_PARTY.md);
+  confirmed by the author, fm1-nes#21).
 - **Inside.** Built inside JieLi's AC79 SDK (pinned commit `e30b1ee`), with the SDK's kernel and drivers. The NES player
   is an example that uses the screen, audio, keys and knobs together. With the composite USB build, a computer plays
   through the FM-1 and a serial console shares the cable (`USB_AUDIO.md`).
 - **Build.** The tested host is Windows (Python 3.11, Git, CMake, the JieLi toolchain) (`GETTING_STARTED.md`).
 - **Installing. [HW]** App-only updates: a `.fm1app` holds only the app, written through download mode with a patched
   jl-uboot-tool. Only the changed sectors are written, and the bootloader is kept. It accepts only reviewed stock
-  layouts (010 and V14), and it checks for the Puya flash ID `0x856014`, so it refuses UC25HQ80 units. Tested on the
-  maintainer's V14 unit on 2026-10-03: 51 sectors changed ([APP_UPDATES.md](https://github.com/Keitark/fm1-nes/blob/90d41c5/APP_UPDATES.md), README).
+  layouts (010 and V14); it has not been tried on V15 or V16, and an unreviewed layout stops it. Its flash check accepted
+  only the Puya ID `0x856014` until [PR #22](https://github.com/Keitark/fm1-nes/pull/22) (a5a0840, 2026-11-29), which
+  also accepts the UC25HQ80's `0xB36014`. That support is **provisional**: the app-only path has not been tested on the
+  new flash. Unknown IDs still stop it. Tested on the maintainer's V14 unit on 2026-10-03: 51 sectors changed
+  ([APP_UPDATES.md](https://github.com/Keitark/fm1-nes/blob/90d41c5/APP_UPDATES.md), README; fm1-nes#21).
 - **Read.** `APP_UPDATES.md`, `VALIDATION.md` (what was and wasn't tested), `PROVENANCE.md`, `USB_AUDIO.md`.
 
 ### FM1 Open and smk37_open (M-VAVE)

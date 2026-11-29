@@ -138,7 +138,7 @@ Units with the UC25HQ80 flash (`0xB36014`) running a firmware that knows only th
   put M-VAVE's firmware back; then current releases install normally. Still open: a unit whose first 16 KB match
   neither V15 nor V16, which the rescue script refuses to write over (fm1-x0x#55)
   ([fm1-base#36](https://github.com/charlesvestal/fm1-base/issues/36), charlesvestal 2026-11-21).
-- fm1-nes's app-only updater accepts only `0x856014` (its `APP_UPDATES.md`, 90d41c5). **[CODE]**
+- fm1-nes's app-only updater accepted only `0x856014` (its `APP_UPDATES.md`, 90d41c5); since PR #22 (a5a0840, 2026-11-29) it also accepts `0xB36014`, provisionally, untested on that flash. **[CODE]**
 
 ## USB_KEY: when nothing answers
 
