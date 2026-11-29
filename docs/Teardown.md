@@ -22,6 +22,8 @@ sits, and is marked **[?]**. Other units, especially newer ones, may differ: pho
 - The **speaker** sits in the back panel in a twist-lock holder and stays wired to the board: lift the panel gently,
   then unplug its two-pin connector (J13) if needed.
 - With the back panel off, the battery, the speaker connector and the back of the board are in reach.
+- **Mind the power switch.** One owner broke the switch's lever while taking the unit apart (r/MVaveFM1, 2026-11-28).
+  The switch's part is not identified.
 
 ![Inside of the back panel: six screw posts, the speaker in its holder, clips along the bottom edge](img/teardown/back-panel.jpg)
 
@@ -39,12 +41,12 @@ the battery's own date (2026-07-09).
 
 | Part | Marking or label | Notes | Tag |
 | --- | --- | --- | --- |
-| SoC | JL logo, `C188612-11B8` (some digits hard to read) | **LQFP-48**: gull-wing leads on all four sides, 12 a side. Not a QFN. See [Open Questions](Open-Questions.md#hardware) (Q11). | [HW] |
+| SoC | JL logo, `C188612-11B8` (some digits hard to read) | 48 contacts, 12 a side, showing past the body's edge on all four sides. **LQFP-48 or QFN-48 is disputed**: first read here as LQFP leads; a commenter says it is a QFN and what shows is solder, not legs. They stick out about 0.5 mm, half of an LQFP-48's usual 1 mm, which fits the QFN reading better. See [Open Questions](Open-Questions.md#hardware) (Q11). | [HW] [?] |
 | Crystal | `24.000 MHz` | beside the SoC; the clock the audio rate derives from ([Audio Output](Audio-Output.md)) | [HW] |
-| Antenna | a **red wire** soldered to pad P1, labelled 天线 ("antenna") | the 2.4 GHz antenna is a length of wire lying over the board ([Bluetooth and WiFi](Bluetooth-and-WiFi.md)) | [HW] |
+| Antenna | a **red wire** soldered to pad P1, labelled 天线 ("antenna") | the 2.4 GHz antenna is a length of wire lying over the board ([Bluetooth and WiFi](Bluetooth-and-WiFi.md)). There is **no separate radio chip**: Bluetooth and WiFi are in the SoC. | [HW] |
 | Shield | an outline around the SoC with slots | footprint for a shield can; none is fitted | [HW] |
-| Optocoupler | `OCIC P2362 2819`, white SMD package, six pads | next to the 3.5 mm jack beside the USB-C port. Likely a TLP2362-type logic-output photocoupler, the usual input stage for MIDI in. | [HW] [?] |
-| U5 | no readable marking | small 16-lead package beside the jacks, behind ferrites FB84 and FB85; a candidate for the audio converter or headphone amplifier | [HW] [?] |
+| Optocoupler | `OCIC P2362 2819`, white SMD package, six pads | next to the 3.5 mm jack beside the USB-C port. Likely a TLP2362-type logic-output photocoupler. It is the **MIDI-in** stage: only an input needs one, since the sending device lights its LED and the two sides share no ground (irregularshed, r/MVaveFM1). | [HW] |
+| U5 | no readable marking | small 16-lead package beside the jacks, behind ferrites FB84 and FB85; a candidate for the audio converter or headphone amplifier. One owner whose line/headphone output is dead while USB audio and the speaker work found under 10 mV peak to peak on the output and **U5 running hot** (robjasey, r/MVaveFM1, 2026-11-28), which points to U5 being in the headphone path. | [HW] [?] |
 | U9 | `344C` / `LYF1` (or similar) | MSOP-10 beside U5 | [HW] [?] |
 | U6 | logo, `CHYu` | SOT-23-6 | [HW] [?] |
 | U4 | `SL5316D` / `6252KD` | 10-lead SOP below the jacks. A supplier listing describes an "SL5316" as an **audio power amplifier with a built-in boost** and automatic gain control, without the "D" suffix or the package; if that is this part, U4 drives the speaker. No datasheet found. | [HW] [?] |
@@ -57,12 +59,12 @@ the battery's own date (2026-07-09).
 | Buttons | K30–K41, plus two for OCT | **14 tactile switches**, each with its own LED | [HW] |
 | Keys | 27 interdigitated pads, each with an LED in the middle | 11 in the upper row, 16 in the lower; the rubber key presses on the pads | [HW] |
 | Diodes | D1–D57, glass MELF | one beside each key, button and encoder: the diode matrix ([Controls](Controls.md)) | [HW] |
-| Test pads | unlabelled | a row of four through-hole pads beside U4, three more near Q3. What they connect to is unknown. | [HW] [?] |
+| Through-hole pads | unlabelled | a column of four beside U4, two more above it: six in all, likely the **leads of the three electrolytic capacitors** (C111–C113) on the back, which sit at the mirrored spot (Cultural-Ad7133, r/MVaveFM1). Not test pads, then. Three more pads near Q3 are unexplained. | [HW] [?] |
 
 There is **no 8-pin flash chip** on the front, and no SOIC-8 anywhere near the SoC: that fits the flash being inside
 the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
-![Detail, labelled: SoC, crystal, wire antenna, optocoupler, U4, U5, U6, U9, C98-C102, test pads, jacks, USB-C, power switch](img/teardown/board-detail-labelled.jpg)
+![Detail, labelled: SoC, crystal, wire antenna, optocoupler, U4, U5, U6, U9, C98-C102, capacitor leads, jacks, USB-C, power switch](img/teardown/board-detail-labelled.jpg)
 
 *Around the SoC. [Unlabelled photo](img/teardown/board-detail.jpg).*
 
@@ -70,7 +72,7 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
 | Part | Marking or label | Notes | Tag |
 | --- | --- | --- | --- |
-| Battery | `DTP704060 3.7V 2000mAh 7.4Wh`, dated `2026 07 09` | Li-polymer pouch, taped to the board | [HW] |
+| Battery | `DTP704060 3.7V 2000mAh 7.4Wh`, dated `2026 07 09` | Li-polymer pouch, taped to the board. One owner says a cell of up to about 5,000 mAh fits if you find the right size, with a longer charge time (r/MVaveFM1, 2026-11-28); not checked here. | [HW] [?] |
 | Battery connector | labelled 电池 ("battery"), pins NTC, 负 (−), 正 (+) | a **three-pin plug**: the battery comes off **without soldering**, and it has a thermistor | [HW] |
 | Speaker connector | J13, labelled 喇叭 ("speaker"), S−, S+ | two-pin plug; twisted red and black pair to the speaker in the back panel | [HW] |
 | Speaker | — | round, about 28 mm, in the back panel | [HW] |
@@ -86,16 +88,18 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
 - **Battery:** replaceable without soldering, on a three-pin plug with a thermistor line. Confirms the earlier report
   ([Hardware Overview](Hardware-Overview.md)).
-- **Package (Q11):** LQFP-48, as FM-1-RE said, not QFN-48. The marking on this unit, `C188612-11B8`, differs from
-  the two read before (`C156211-11A-B`, `C156211-11B8`), so the first group is likely a lot code. The part name is
-  still not printed on the chip.
+- **Package (Q11):** still open. The contacts show past the body on all four sides; whether they are LQFP legs or the
+  solder fillets of a QFN is disputed (above), and a photo from the side would settle it. The marking on this unit,
+  `C188612-11B8`, differs from the two read before (`C156211-11A-B`, `C156211-11B8`), so the first group is likely a
+  lot code. The part name is not printed on the chip.
 - **Flash (Q12):** no separate flash chip on the board; it must be in the package. This unit reports the Puya ID
   `856014` (M-Flasher's device info), so the in-package flash holds at least for Puya units; a `B36014` (UC25HQ80)
   unit opened the same way would show whether the newer part moved onto the board.
-- **TRS MIDI (Q14):** there is an optocoupler by the jacks, the standard MIDI-in stage. Whether anything drives the
-  jack the other way still needs the traces followed.
+- **TRS MIDI (Q14):** there is an optocoupler by the jacks, the MIDI-in stage. Whether anything drives the jack the
+  other way still needs the traces followed.
 - **Audio converter (Q1):** not settled. U5 and U9 are candidates by their place near the jacks; neither marking
-  identifies a part yet. If U4 is the speaker amplifier (above), U5 is more likely the headphone side.
+  identifies a part yet. If U4 is the speaker amplifier (above), U5 is more likely the headphone side, and one
+  owner's failed headphone output with a hot U5 points the same way.
 - **To go further** (for someone happy to use a multimeter on an open unit, power off): continuity from U5's pins
   to the headphone jack, from U4's to the speaker plug's S+ and S−, and from U12's to the USB-C power pin and the
   battery's +. A close-up of U5 with light at a low angle may show a faint marking.
@@ -106,6 +110,9 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
   [CC BY-SA 4.0](License.md); location data removed.
 - The hidden sixth screw: the same teardown.
 - Labelled photos: drawn on the same photos for this page; positions read by eye.
+- Comments on the teardown post, r/MVaveFM1, 2026-11-28: irregularshed (optocoupler), jvonnieda (QFN), robjasey
+  (a dead line output, a hot U5), Cultural-Ad7133 (capacitor leads), sakodak (radio in the SoC), JesusDoesVegas (the
+  power switch), JesusHandjobPalms (larger batteries).
 - SL5316: a supplier listing ([Alibaba](https://electronics.alibaba.com/supplier/5316-ic-datasheet)), checked 2026-11-28; no maker's datasheet found.
 
 ---

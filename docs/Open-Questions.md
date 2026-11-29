@@ -70,9 +70,10 @@ Each entry: **the question**, what we know, and how to find out.
     marking `JL C156211-11A-B`, from board photos; mvave-fm1 repeats AC7911B. FM-1-RE reads its unit's marking as
     `C156211-11B8`, **LQFP48** (`docs/01-firmware-analysis.md`), against the hub's QFN-48. *How:* a sharp photo of
     the marking and the package's leads.
-    *Since (2026-11-28):* the package is **LQFP-48** [HW]: gull-wing leads, 12 a side, on a unit opened for this wiki.
-    Its marking reads `C188612-11B8`, so the first group differs from unit to unit (a lot code); no part name is
-    printed ([Teardown](Teardown.md)). The exact part is still open.
+    *Since (2026-11-28):* a unit opened for this wiki shows 48 contacts past the body's edge, 12 a side. Read first as
+    LQFP legs; a commenter on r/MVaveFM1 (jvonnieda) says they are a QFN's solder fillets, and their length (about
+    0.5 mm) fits that better [?]. Its marking reads `C188612-11B8`, so the first group differs from unit to unit (a
+    lot code); no part name is printed ([Teardown](Teardown.md)). *How:* a photo from the side, level with the board.
 12. **Where the flash is.** The hub says the Puya P25Q80H die is inside the SoC package (SiP), on PD0–PD6;
     felucca-bsp's experimental notes speak of replacing "the stock SOIC-8". Is there an 8-pin flash on the board?
     *How:* a board photo; the AC7911B datasheet's package description.
