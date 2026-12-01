@@ -98,7 +98,9 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
   unit opened the same way would show whether the newer part moved onto the board. One owner reports that newer boards
   have no flash chip either (CrystalSplice, r/MVaveFM1, 2026-11-28), so it stays in the package; no photo of one yet.
 - **TRS MIDI (Q14):** there is an optocoupler by the jacks, the MIDI-in stage. Whether anything drives the jack the
-  other way still needs the traces followed.
+  other way still needs the traces followed. A MIDI out would need no extra chip: it only has to light the LED in the
+  receiving device's optocoupler, which a SoC pin can do through resistors (petrichorko, r/synthdiy, 2026-12-01). So
+  the absence of a driver chip on the board doesn't rule one out.
 - **Audio converter (Q1):** likely settled: **U9 is a separate DAC, a Cirrus Logic CS4344**, on the SoC's I2S lines
   (a commenter's identification, consistent with the package, the marking and the four lines; above). So the
   converter is not the SoC's own. U4 drives the speaker; U5, still unidentified, is likely the headphone amplifier
@@ -118,6 +120,7 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
   (a dead line output, a hot U5), Cultural-Ad7133 (capacitor leads), sakodak (radio in the SoC), JesusDoesVegas (the
   power switch), JesusHandjobPalms (larger batteries), CrystalSplice (U9 the CS4344, U4 by ChipSourceTek, U2/U3, U5
   as the output stage, the speaker, the power switch, no flash chip on newer boards).
+- Comments on the cross-post, r/synthdiy, 2026-12-01: petrichorko (a MIDI out driven by the SoC).
 - CS4344: Cirrus Logic's [product page](https://cirrus.com/products/cs4344-45-48) (10-pin, 24-bit, 192 kHz stereo
   DAC), checked 2026-11-29.
 - SL5316: a supplier listing ([Alibaba](https://electronics.alibaba.com/supplier/5316-ic-datasheet)), checked 2026-11-28; no maker's datasheet found.
