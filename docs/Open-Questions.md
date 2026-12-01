@@ -78,6 +78,9 @@ Each entry: **the question**, what we know, and how to find out.
     LQFP legs; a commenter on r/MVaveFM1 (jvonnieda) says they are a QFN's solder fillets, and their length (about
     0.5 mm) fits that better [?]. Its marking reads `C188612-11B8`, so the first group differs from unit to unit (a
     lot code); no part name is printed ([Teardown](Teardown.md)). *How:* a photo from the side, level with the board.
+    *Since (2026-12-01):* a second commenter, jnftech, reads it as "most certainly a QFN": solder on the pads, not
+    leads. So the package is most likely **QFN-48**, as the hub said; FM-1-RE's LQFP48 looks wrong. The part name
+    (AC7911B or AC79118B) is still open.
 12. **Where the flash is.** The hub says the Puya P25Q80H die is inside the SoC package (SiP), on PD0–PD6;
     felucca-bsp's experimental notes speak of replacing "the stock SOIC-8". Is there an 8-pin flash on the board?
     *How:* a board photo; the AC7911B datasheet's package description.
