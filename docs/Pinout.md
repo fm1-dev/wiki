@@ -44,7 +44,7 @@ reference schematics. Where it goes beyond the drivers, it is **[?]** here until
 
 | Pin(s) | The hub says | Tag |
 | --- | --- | --- |
-| PC0, PC1, PC2, PC6 | I2S MCLK, BCLK, LRCK, and the codec's power/reset line (active high), to an external codec. **The PC6 part disagrees** with felucca-bsp and FM1 Open, which both make PC6 the data line (table above). | [?] |
+| PC0, PC1, PC2, PC6 | I2S MCLK, BCLK, LRCK, and the codec's power/reset line (active high), to an external codec. **The PC6 part disagrees** with felucca-bsp and FM1 Open, which both make PC6 the data line (table above). Since 2026-11-29 the board sides with them: U9 is likely a Cirrus Logic CS4344, which has **no reset pin**; its only digital inputs are MCLK, SCLK, LRCK and SDIN (data), four lines for four pins ([Teardown](Teardown.md)). | [?] |
 | DACL (pin 13) | the chip's own DAC, left channel, as an auxiliary line next to the codec | [?] |
 | PD0, PD1, PD4, PD5, PD6 | the internal flash: CS, DI, CLK, DO, and a flash power gate | [?] |
 | PH8 / PH7 | share one package pin; PH7 is UART1 TX on the die, but the TRS jack's input circuit only passes MIDI in | [?] |
