@@ -20,8 +20,14 @@ sits, and is marked **[?]**. Other units, especially newer ones, may differ: pho
 - With the screws out, the back panel is still held by **plastic clips** along its bottom edge (the edge nearest the
   keys) and at the two lower corners.
 - The **speaker** sits in the back panel in a twist-lock holder and stays wired to the board: lift the panel gently,
-  then unplug its two-pin connector (J13) if needed.
+  then unplug its two-pin connector (J13) if needed. The plug has a latch: push down the small tab on top, then pull
+  (Nicolas Ayastuy, video, 1:47).
+- The **screen's flex cable** (J12, on the front) has a flip-up locking tab, and it can lift when the board comes out:
+  check it before closing (same video, 2:27).
 - With the back panel off, the battery, the speaker connector and the back of the board are in reach.
+- The **keypad** is one rubber sheet with carbon-coated contacts on its underside, pressing on the board's pads like a
+  TV remote's; it sits loose against the front, with no screws. The buttons and OCT keys are ordinary tactile
+  switches (same video, 3:07–4:47).
 - **Mind the power switch.** Two owners broke the switch's lever while taking the unit apart (JesusDoesVegas and
   CrystalSplice, r/MVaveFM1, 2026-11-28): it "breaks off very easily". The switch's part is not identified; a
   replacement that fits is being looked for.
@@ -44,13 +50,13 @@ the battery's own date (2026-07-09).
 | --- | --- | --- | --- |
 | SoC | JL logo, `C188612-11B8` (some digits hard to read) | 48 contacts, 12 a side, showing past the body's edge on all four sides. **Most likely a QFN-48**: first read here as LQFP leads, but two commenters say it is a QFN and what shows past the edge is solder on the pads, not legs (jvonnieda; jnftech: "most certainly a QFN"). They stick out about 0.5 mm, half of an LQFP-48's usual 1 mm, which fits. This also matches the resource hub's QFN-48, against FM-1-RE's LQFP48. See [Open Questions](Open-Questions.md#hardware) (Q11). | [HW] [?] |
 | Crystal | `24.000 MHz` | beside the SoC; the clock the audio rate derives from ([Audio Output](Audio-Output.md)) | [HW] |
-| Antenna | a **red wire** soldered to pad P1, labelled 天线 ("antenna") | the 2.4 GHz antenna is a length of wire lying over the board ([Bluetooth and WiFi](Bluetooth-and-WiFi.md)). There is **no separate radio chip**: Bluetooth and WiFi are in the SoC. | [HW] |
+| Antenna | a **red wire** soldered to pad P1, labelled 天线 ("antenna") | the 2.4 GHz antenna is a length of wire lying over the board ([Bluetooth and WiFi](Bluetooth-and-WiFi.md)). There is **no separate radio chip**: Bluetooth and WiFi are in the SoC.  On another unit the wire's feed runs from a SoC pin through a capacitor to C48 and the pad; the video takes the wire for a repair, but it is the antenna (video, 18:06). [?] for the path.| [HW] |
 | Shield | an outline around the SoC with slots | footprint for a shield can; none is fitted | [HW] |
 | Optocoupler | `OCIC P2362 2819`, white SMD package, six pads | next to the 3.5 mm jack beside the USB-C port. Likely a TLP2362-type logic-output photocoupler. It is the **MIDI-in** stage: only an input needs one, since the sending device lights its LED and the two sides share no ground (irregularshed, r/MVaveFM1). | [HW] |
-| U5 | no readable marking | small 16-contact package beside the jacks, also a QFN (jnftech, r/MVaveFM1),, behind ferrites FB84 and FB85. Likely the **analog output stage**: the DAC (U9) can't drive headphones itself, so U5 probably amplifies for the headphone jack and may also feed a mono mix to the speaker amplifier (CrystalSplice, r/MVaveFM1, a reasoned guess; the part is still unidentified). One owner whose line/headphone output is dead while USB audio and the speaker work found under 10 mV peak to peak on the output and **U5 running hot** (robjasey, r/MVaveFM1, 2026-11-28), which points to U5 being in the headphone path. | [HW] [?] |
-| U9 | `344C` / `LYF1` (or similar) | MSOP-10 beside U5. A **Cirrus Logic CS4344**, a 24-bit stereo audio DAC up to 192 kHz, fed by the SoC over I2S (CrystalSplice, r/MVaveFM1). It fits: the CS4344 is a 10-pin part, `344C` reads as the end of its name, and its four inputs (master clock, bit clock, word clock, data) match the four lines the firmwares drive, PC0 MCLK, PC1 BCLK, PC2 LRCK, PC6 data ([Audio Output](Audio-Output.md)). The top marking is not checked against Cirrus's datasheet. | [HW] [?] |
+| U5 | no readable marking, even under a microscope: there is faint writing, but it couldn't be read (Nicolas Ayastuy, video, 13:40–16:09) | small 16-contact package beside the jacks, also a QFN (jnftech, r/MVaveFM1), behind ferrites FB84 and FB85. Likely the **analog output stage**: the DAC (U9) can't drive headphones itself, so U5 probably amplifies for the headphone jack and may also feed a mono mix to the speaker amplifier (CrystalSplice, r/MVaveFM1, a reasoned guess; the part is still unidentified). One owner whose line/headphone output is dead while USB audio and the speaker work found under 10 mV peak to peak on the output and **U5 running hot** (robjasey, r/MVaveFM1, 2026-11-28), which points to U5 being in the headphone path. | [HW] [?] |
+| U9 | `344C` / `LYF1` (read the same under a microscope, video 13:26) | MSOP-10 beside U5. A **Cirrus Logic CS4344**, a 24-bit stereo audio DAC up to 192 kHz, fed by the SoC over I2S (CrystalSplice, r/MVaveFM1). It fits: the CS4344 is a 10-pin part, `344C` reads as the end of its name, and its four inputs (master clock, bit clock, word clock, data) match the four lines the firmwares drive, PC0 MCLK, PC1 BCLK, PC2 LRCK, PC6 data ([Audio Output](Audio-Output.md)). The top marking is not checked against Cirrus's datasheet. | [HW] [?] |
 | U6 | logo, `CHYu` | SOT-23-6 | [HW] [?] |
-| U4 | `SL5316D` / `6252KD` | 10-lead SOP below the jacks: the **speaker amplifier**, an SL5316D made by ChipSourceTek, "surprisingly decent" and able to drive a better speaker than the stock one (CrystalSplice, r/MVaveFM1). A supplier listing describes an "SL5316" as an audio power amplifier with a built-in boost and automatic gain control. No maker's datasheet found. | [HW] [?] |
+| U4 | `SL5316D` / `6252KD`; `SL5316D` / `6306KD` on another unit (video, 12:57), so the second line is a date or lot code | 10-lead SOP below the jacks: the **speaker amplifier**, an SL5316D made by ChipSourceTek, "surprisingly decent" and able to drive a better speaker than the stock one (CrystalSplice, r/MVaveFM1). A supplier listing describes an "SL5316" as an audio power amplifier with a built-in boost and automatic gain control. No maker's datasheet found. | [HW] [?] |
 | U2, U3 | no marking readable in the photos | two SOP-16s side by side below the SoC: the **74HC595** shift registers the code drives ([Controls](Controls.md)), readable "with sufficient magnification" (CrystalSplice, r/MVaveFM1) | [HW] |
 | L1, L2 | `4R7`, `100` | 4.7 µH and 10 µH power inductors (L2 beside the SoC) | [HW] |
 | C98, C99, C100, C102 | — | just right of the SoC. These are the capacitors the hub's TNFM mod cuts "to disconnect the internal DAC" ([Audio Output](Audio-Output.md)); their place, next to the chip, fits that. | [HW] [?] |
@@ -73,11 +79,11 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
 | Part | Marking or label | Notes | Tag |
 | --- | --- | --- | --- |
-| Battery | `DTP704060 3.7V 2000mAh 7.4Wh`, dated `2026 07 09` | Li-polymer pouch, taped to the board. One owner says a cell of up to about 5,000 mAh fits if you find the right size, with a longer charge time (r/MVaveFM1, 2026-11-28); not checked here. | [HW] [?] |
+| Battery | `DTP704060 3.7V 2000mAh 7.4Wh`, dated `2026 07 09` | Li-polymer pouch, taped to the board. One owner says a cell of up to about 5,000 mAh fits if you find the right size, with a longer charge time (r/MVaveFM1, 2026-11-28); not checked here.  The case has room for a bigger cell if the middle screw (the one under the sticker) is left out, since the clips hold the panel; keep a three-wire battery, as the third wire is the thermistor and a charger may refuse a battery without it (Nicolas Ayastuy, video, 6:51–11:26). | [HW] [?] |
 | Battery connector | labelled 电池 ("battery"), pins NTC, 负 (−), 正 (+) | a **three-pin plug**: the battery comes off **without soldering**, and it has a thermistor | [HW] |
 | Speaker connector | J13, labelled 喇叭 ("speaker"), S−, S+ | two-pin plug; twisted red and black pair to the speaker in the back panel | [HW] |
 | Speaker | — | round, about 28 mm, in the back panel. One owner finds it has "essentially no output below around 250Hz", the weak link rather than the amplifier, and is looking for a better one that fits (CrystalSplice, r/MVaveFM1). | [HW] [?] |
-| U12 | `ACC3610S` / `A5441` (or similar; hard to read) | SOP-8 near the USB-C port, next to a 0.1 Ω resistor (R32, `R100`), the kind used to measure current. Perhaps the battery charger or USB power management; no datasheet found under that marking. | [HW] [?] |
+| U12 | `ACC3610S` / `A5441` (or similar; hard to read); `ACC3610S` / `A6151` on another unit under a microscope (video, 20:14), so the first line is the part, the second a lot code | SOP-8 near the USB-C port, next to a 0.1 Ω resistor (R32, `R100`), the kind used to measure current. Perhaps the battery charger or USB power management; no datasheet found under that marking. | [HW] [?] |
 | Capacitors | C111 100 µF 10 V; C112, C113 100 µF 16 V | electrolytics | [HW] |
 | Jacks | J7, J3 | the two 3.5 mm jacks; the USB-C port beside them | [HW] |
 
@@ -122,6 +128,9 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
   as the output stage, the speaker, the power switch, no flash chip on newer boards), jnftech (QFN, for the SoC and
   U5).
 - Comments on the cross-post, r/synthdiy, 2026-12-01: petrichorko (a MIDI out driven by the SoC).
+- Nicolas Ayastuy's [microscope teardown](https://www.youtube.com/watch?v=dkWq96DqAGg) (YouTube, 2026-12-04; times given as minute:second): the speaker latch, the screen flex, the keypad, the
+  battery, and the markings of U4, U9 and U12 under a microscope on a second unit; U5 unreadable. Its author plans a
+  follow-up.
 - CS4344: Cirrus Logic's [product page](https://cirrus.com/products/cs4344-45-48) (10-pin, 24-bit, 192 kHz stereo
   DAC), checked 2026-11-29.
 - SL5316: a supplier listing ([Alibaba](https://electronics.alibaba.com/supplier/5316-ic-datasheet)), checked 2026-11-28; no maker's datasheet found.
