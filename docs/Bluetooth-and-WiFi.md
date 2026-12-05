@@ -98,6 +98,9 @@ from the main loop. modd's WiFi can't run with Bluetooth either ("mutually exclu
   then computer, works ([fm1-base#10](https://github.com/charlesvestal/fm1-base/issues/10), 2026-10-23, no update
   since). On the own stack the case can't arise, since it has only one link. **[HW]**
 - **Latency and jitter: not measured** by anyone, on any stack.
+- **Data, not only MIDI.** SAMPLA 1.2 (DanZai) sends a sound into a pad over Bluetooth, marked beta in its notes
+  (2026-11-30). How it does it (stack, protocol) isn't described there: see its source.
+  **[?]** ([Known Projects](Known-Projects.md))
 - **Stock BLE MIDI.** V13 uses JieLi's full dual-mode stack, with the BLE-MIDI service beside two JieLi vendor services
   (FM-1-RE [`io/10-bluetooth.md`](https://github.com/AL-255/FM-1-RE/blob/main/docs/io/10-bluetooth.md)). **[RE]**
   Disagreements: FM-1-RE gives the default interval as 33.75–410 ms and the name family as `FM-1 Midi` (V13);

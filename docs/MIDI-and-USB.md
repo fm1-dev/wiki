@@ -200,6 +200,16 @@ That's why M-Flasher can back up a stock unit before you change anything.
   the reports above say otherwise. Firmwares with `usb_host = true` include h1, TONIC, RemoteFM1, MIDIMON, mvane yard
   and Dubwise FM. modd's USB host handles a disk and USB Ethernet only: a MIDI device is logged, not used (`a833219`),
   though its `docs/COMPARISON.md` lists MIDI host.
+- **USB drives (mass storage).** **[HW]** SAMPLA (DanZai, GPL-3.0) reads and writes a USB stick through the FM-1's
+  own port from version 1.2 (its video, 2026-11-30, and its install page, read 2026-12-05):
+  - **What it does:** FAT32 or exFAT; WAVs loaded onto pads; songs saved and loaded; long WAVs (an hour) streamed
+    straight from the stick, up to four at once, with no sample memory used.
+  - **Power:** as with MIDI devices, the stick needs a powered OTG adapter or a powered hub, since the port gives no
+    VBUS.
+  - **Host or device, not both:** "while the drive screen is open the computer does not see the FM-1". The one port
+    is either the stick's host or the computer's device.
+  - **Its author's caveat:** it "needs more testing with lots of different sticks and adapters".
+  - One developer's report, not checked here.
 
 ## Sources
 

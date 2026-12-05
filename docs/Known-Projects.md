@@ -86,6 +86,10 @@ Many firmwares document hardware lessons in their own docs. Some that have shape
   controller and as a screen and speaker for [FM1.Pocket](Simulators-and-Emulators.md) ([MIDI and USB](MIDI-and-USB.md)).
 - [fm1-mdx](https://github.com/Keitark/fm1-mdx) (GPL-3.0): an MDX/PDX karaoke player on JieLi's SDK; fm1-nes reuses its
   USB audio and serial code. No commit since 2026-10-08.
+- [SAMPLA](https://danzaimusic.com/firmware/sampla/) (DanZai, GPL-3.0; the source as a zip on its page): a sampler
+  that records over USB audio from a computer. From 1.2 it uses USB drives through the FM-1's own port, with outside
+  power ([MIDI and USB](MIDI-and-USB.md)). It also sends a sound into a pad over Bluetooth (beta). Its page warns that
+  saving its samples wipes other custom firmwares' saved data, which sits in the same flash area.
 - [fm1-dock](https://github.com/joakimeriksson/fm1-dock) (GPL-3.0, based on Dinghy): one firmware with synths as modules
   in flash slots, deployed over MIDI; `docs/RULES.md`, `docs/API.md`.
 - [Optimist](https://github.com/w0ts/optimist): `docs/INSTALL-PATHS.md` (which installer takes which way),
