@@ -93,6 +93,19 @@ Each entry: **the question**, what we know, and how to find out.
     with 2 MB. This wiki says there is no external RAM (`0x04000000` absent, [SDK] [RE]). Which variant is on the
     FM-1, and does anything answer at `0x04000000`? *How:* the marking's suffix; a careful read probe from a debug
     build (it may fault: read with the guards in mind).
+    *Since (2026-12-05):* the AC7911B datasheet (V1.3, section 4, "Package Type Specification", in the AC79 SDK's
+    `doc/datasheet`) names the part AC7911B plus one character for the memory in the package: **0** none, **8**
+    8 Mbit flash, **A** 2 MB SDRAM (1M x 16), **B** 8 MB SDRAM (4M x 16). JieLi's AC791N selection table lists all
+    four as QFN-48 6 x 6 mm, "B8 pin-compatible with B0", and the SDK has a reference schematic for AC7911B0 and
+    AC7911B8 together. Read that way, the marking `C188612-11B8` (the [Teardown](Teardown.md) unit; FM-1-RE's reads
+    `C156211-11B8`) is an **AC7911B8: 1 MiB of flash in the package and no SDRAM**, which fits the 1 MiB flash and
+    no flash chip on the board (Q12); the hub's `11A-B` is likely a misreading. **This holds for those two units
+    only.** Newer boards (the `B36014` ones, the newer flash chip of Q12) may carry another part: a photo of the
+    marking on each newer unit is wanted. The stock app is linked at
+    `0x02000120`, the SDK's flash (SFC) mode entry; an SDRAM build is linked at `0x04000120`. **[SDK] [?]** (an
+    inference from the marking, not a test). *How to close it:* the boot config inside the stock V15/V16 packages
+    (`ENABLE_SDRAM`, `SDRAM_SIZE`); only if that leaves doubt, a read-only look at the SDRAM controller's registers
+    (`0x40400`).
 14. **The TRS jack's circuit.** The hub says it only passes MIDI in, through an input buffer, and that PH7 (UART1
     TX) shares the package pin with PH8. *How:* trace the jack on a board photo.
     *Since:* the resource hub's `HARDWARE_MODS.md` lists a DIN-5 MIDI-out mod on pin 39 with a 74LVC1G07 buffer
