@@ -60,6 +60,8 @@ from ending a note early or playing it twice. **[CODE]**
 
 ## Encoders
 
+**[HW]** **No push switch:** the seven encoders only turn; pressing one down does nothing (checked by a DUB-1 developer on their FM-1, 2026-12-05). The 14 buttons are all separate, named keys on the panel.
+
 **[CODE]** The encoders are plain quadrature, read through the same matrix. Felucca's decoder learns each
 encoder's rest (detent) states while it sits still (~25 ms), and emits a step only on reaching a rest state after
 at least two net transitions. That gives one click = one step at any speed, whether a detent is a half or a full
