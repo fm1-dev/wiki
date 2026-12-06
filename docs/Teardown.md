@@ -7,7 +7,8 @@ nav_order: 1.5
 # Teardown
 
 How to open an FM-1, and what the board shows. The photos are of one unit, opened on 2026-11-28; its board stamp
-reads July 2026 (below) and its flash reports the Puya ID `856014`. Everything read off the photos is **[HW]**; what a part *does* is often a guess from where it
+reads July 2026 (below) and its flash reports the Puya ID `856014`. A second unit (August 2026, also Puya) is
+compared [below](#a-second-unit). Everything read off the photos is **[HW]**; what a part *does* is often a guess from where it
 sits, and is marked **[?]**. Other units, especially newer ones, may differ: photos of them are welcome
 ([Contributing](Contributing.md)).
 
@@ -36,8 +37,8 @@ sits, and is marked **[?]**. Other units, especially newer ones, may differ: pho
 
 ## The board
 
-The main board is silkscreened **`DX7 MB V07`**, with `26?620` beside it (partly hidden by an encoder; perhaps a
-design date). The back carries a printed stamp **`MA 26 07 10`**, likely the production date (2026-07-10), matching
+The main board is silkscreened **`DX7 MB V07`**, with `260708` beside it (hidden by an encoder on this unit, readable on the
+[second](#a-second-unit); perhaps a design date, 2026-07-08). The back carries a printed stamp **`MA 26 07 10`**, likely the production date (2026-07-10), matching
 the battery's own date (2026-07-09).
 
 ![Front of the main board, labelled: encoders, MASTER pot, SoC, wire antenna, U2 and U3 (74HC595), U4 (speaker amplifier), buttons, key pads, board name](img/teardown/board-front-labelled.jpg)
@@ -91,18 +92,49 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
 *Back of the board. [Unlabelled photo](img/teardown/board-back.jpg).*
 
+## A second unit
+
+The owner's second FM-1, opened on 2026-12-05. Its flash also reports the Puya ID; all three of the owner's units
+are Puya, so a `B36014` unit is still to be seen. **[HW]**
+
+![Front of the second unit's board](img/teardown/unit2-board-front.jpg)
+
+![Back of the second unit's board: battery, speaker plug (unplugged), U12, date stamp MA 26 08 13](img/teardown/unit2-board-back.jpg)
+
+The board is the same, `DX7 MB V07`, with the same parts in the same places, and **no flash chip** again. What
+differs is dates and lot codes, which shows which part of each marking names the part:
+
+| Part | First unit | Second unit | So |
+| --- | --- | --- | --- |
+| Board stamp (back) | `MA 26 07 10` | `MA 26 08 13` | production date, 2026-08-13 |
+| Battery | dated `2026 07 09` | dated `2026 07 31` | same cell, `DTP704060` 2000 mAh, same three-pin plug |
+| SoC | `C188612-11B8` | `C188760-11B8` | the first group is a lot code; `11B8` stays |
+| Optocoupler | `OCIC P2362 2819` | `OCIC P2362 2623` | the last group is a date code |
+| U9 | `344C` / `LYF1` | `344C` / `LYG5` | `344C` is the part (the CS4344, above); the second line a lot code |
+| U5 | no readable marking | no readable marking | |
+
+![Around the SoC on the second unit: the antenna wire to P1, the SoC from an angle, the optocoupler, the crystal](img/teardown/unit2-detail-a.jpg)
+
+![By the jacks on the second unit: U5, U9, U6, the optocoupler](img/teardown/unit2-detail-b.jpg)
+
+Close-ups: [the SoC's marking](img/teardown/unit2-soc-marking.jpg), [the SoC from a low angle](img/teardown/unit2-soc-angle.jpg),
+[U9](img/teardown/unit2-u9.jpg). From the low angle the contacts are short stubs at the foot of the body, with no
+legs bending out from its sides: that fits a **QFN-48** (Q11), though the shot is not level with the board.
+
 ## What this settles, and what it doesn't
 
 - **Battery:** replaceable without soldering, on a three-pin plug with a thermistor line. Confirms the earlier report
   ([Hardware Overview](Hardware-Overview.md)).
 - **Package (Q11):** most likely **QFN-48**. What shows past the body on all four sides is solder on the pads, not
-  LQFP legs, by two commenters' reading and by its length (above); a photo from the side would make it certain. The marking on this unit,
+  LQFP legs, by two commenters' reading, by its length, and by a low-angle photo of the [second unit](#a-second-unit);
+  a photo level with the board would make it certain. The marking on this unit,
   `C188612-11B8`, differs from the two read before (`C156211-11A-B`, `C156211-11B8`), so the first group is likely a
   lot code. The part name is not printed on the chip.
 - **Flash (Q12):** no separate flash chip on the board; it must be in the package. This unit reports the Puya ID
   `856014` (M-Flasher's device info), so the in-package flash holds at least for Puya units; a `B36014` (UC25HQ80)
   unit opened the same way would show whether the newer part moved onto the board. One owner reports that newer boards
   have no flash chip either (CrystalSplice, r/MVaveFM1, 2026-11-28), so it stays in the package; no photo of one yet.
+  A [second Puya unit](#a-second-unit) has none either.
 - **TRS MIDI (Q14):** there is an optocoupler by the jacks, the MIDI-in stage. Whether anything drives the jack the
   other way still needs the traces followed. A MIDI out would need no extra chip: it only has to light the LED in the
   receiving device's optocoupler, which a SoC pin can do through resistors (petrichorko, r/synthdiy, 2026-12-01). So
@@ -118,7 +150,7 @@ the SoC's package ([Flash Storage](Flash-Storage.md); Q12).
 
 ## Sources
 
-- Photos and observations: the wiki's owner (sbegueria), one unit opened 2026-11-28. Photos under the wiki's
+- Photos and observations: the wiki's owner (sbegueria), one unit opened 2026-11-28 and a second on 2026-12-05. Photos under the wiki's
   [CC BY-SA 4.0](License.md); location data removed.
 - The hidden sixth screw: the same teardown.
 - Labelled photos: drawn on the same photos for this page; positions read by eye.

@@ -81,6 +81,8 @@ Each entry: **the question**, what we know, and how to find out.
     *Since (2026-12-01):* a second commenter, jnftech, reads it as "most certainly a QFN": solder on the pads, not
     leads. So the package is most likely **QFN-48**, as the hub said; FM-1-RE's LQFP48 looks wrong. The part name
     (AC7911B or AC79118B) is still open.
+    *Since (2026-12-05):* a low-angle photo of a second unit shows short contacts at the foot of the body and no legs,
+    which fits QFN-48; its marking, `C188760-11B8`, confirms the first group as a lot code ([Teardown](Teardown.md#a-second-unit)).
 12. **Where the flash is.** The hub says the Puya P25Q80H die is inside the SoC package (SiP), on PD0–PD6;
     felucca-bsp's experimental notes speak of replacing "the stock SOIC-8". Is there an 8-pin flash on the board?
     *How:* a board photo; the AC7911B datasheet's package description.
@@ -89,6 +91,8 @@ Each entry: **the question**, what we know, and how to find out.
     unit, which reports the Puya ID `856014`. A `B36014` (UC25HQ80) unit is still to be opened.
     *Since (2026-11-29):* one owner reports no flash chip on newer boards either (CrystalSplice, r/MVaveFM1); a photo
     of a `B36014` board would confirm it.
+    *Since (2026-12-05):* a second Puya unit (board stamp August 2026) has no flash chip either
+    ([Teardown](Teardown.md#a-second-unit)); still no photo of a `B36014` board.
 13. **SDRAM in the package?** The hub says the AC7911B comes as AC7911BB with 8 MB of SDRAM inside, or AC7911BA
     with 2 MB. This wiki says there is no external RAM (`0x04000000` absent, [SDK] [RE]). Which variant is on the
     FM-1, and does anything answer at `0x04000000`? *How:* the marking's suffix; a careful read probe from a debug
