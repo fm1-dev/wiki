@@ -48,6 +48,10 @@ from the main loop. modd's WiFi can't run with Bluetooth either ("mutually exclu
   (A2DP sink, 16-bit PCM blocks the app mixes), usable together. One BLE MIDI connection, as peripheral or central
   (switching roles disconnects), a 15 s scan listing up to 8 devices (FM1 Open `sdk/include/fm1.h` l.46–90). SMK37
   Open advertises two names, one for BLE MIDI and one for audio pairing (its README). **[CODE]**
+  **[HW]** The central role works on hardware: FM1 Open V14 connected to an M-VAVE SMK-25 keyboard over BLE MIDI
+  "with no problems at all" (u/AnyBloodyThing, r/MVaveFM1, 2026-12-06). The steps: long-press SEQ, scroll to
+  BLUETOOTH / CLOCK, press SAVE; set BLE ROLE to HOST with K3 and press SAVE, which starts the scan; turn PRESETS to
+  the keyboard, choose CONNECT SELECTED, then press HOME.
 - **The own stack.** Written from the Bluetooth Core spec (LE 1M only) and the MIDI Association's BLE-MIDI 1.0, in
   portable C without malloc. It runs in the radio's two interrupts (IRQ 45 and 29, priority 2, below audio) and hands
   data to the main loop through rings (fm1-base `docs/bt/BLE-STACK.md` §1, §3, §7). **[CODE]**
@@ -305,6 +309,7 @@ audio dropouts, battery cost, Link phase against Live, range, modd's join, Windo
 - [fm1-radio](https://github.com/charlesvestal/fm1-radio) at `494c2a6`; [FM1-Field](https://github.com/AveyCole/FM1-Field)
   at `475fa10`; [jank](https://github.com/w0ts/jank) at `c36a5f2`; [foma](https://github.com/konsumer/foma) at `885100f`
   `platform/bt.c`.
+- u/AnyBloodyThing, r/MVaveFM1, 2026-12-06: FM1 Open V14 as BLE host to an SMK-25, with the menu steps.
 - [M-VAVE FM1 Open](https://github.com/m-vave/fm1_open) at `4c7496d`: `sdk/include/fm1.h`, `sdk/Build.ps1`;
   [smk37_open](https://github.com/m-vave/smk37_open) README.
 - [FM-1-RE](https://github.com/AL-255/FM-1-RE) `docs/io/10-bluetooth.md` (V13, WTFPL).
