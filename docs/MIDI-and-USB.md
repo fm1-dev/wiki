@@ -194,7 +194,12 @@ That's why M-Flasher can back up a stock unit before you change anything.
     [felucca-bsp PR #36](https://github.com/hugelton/felucca-bsp/pull/36), merged 2026-11-18);
   - **two FM-1s on a plain USB-C cable, MIDI both ways, on battery**: on Melodee 1.6.0-rc.6 (GarfJohns,
     [melodee#89](https://github.com/keremimo/melodee/issues/89), 2026-10-29) and on RemoteFM1 with ChoralRoot on the
-    other unit (Quixotic7, RemoteFM1 README, 2026-11-08).
+    other unit (Quixotic7, RemoteFM1 README, 2026-11-08);
+  - in [InfeKt-FM1](https://github.com/j0kerpack/InfeKt-FM1) 1.26.0 beta (J0KERPACK, on fm1-base, 2026-12-06): a
+    6 € powered USB hub from AliExpress, and a battery-powered M-VAVE SMK-25 plugged straight in through a USB-C to
+    USB-A OTG adapter (its author, r/MVaveFM1, 2026-12-07). Its README offers the host "with Bluetooth off". It also
+    locks to an external MIDI clock; its author expects sync with other firmwares that take USB MIDI clock (SLOOP,
+    Shrub named) but had not tried it.
 
   felucca-bsp's own notes still call the port and its output path unvalidated on hardware (`docs/EXPERIMENTAL.md`);
   the reports above say otherwise. Firmwares with `usb_host = true` include h1, TONIC, RemoteFM1, MIDIMON, mvane yard

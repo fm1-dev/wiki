@@ -271,6 +271,10 @@ of a GPL work and stay MPL file by file, so a GPL firmware may use all of fm1-ba
 included. To link JieLi's closed Bluetooth or WiFi libraries, a GPL firmware needs a GPL-3.0 section 7 permission from
 every copyright holder of its GPL code; a Felucca fork can't get one, since Felucca's code is not only its author's
 (fm1-base [LICENSING.md](https://github.com/charlesvestal/fm1-base/blob/e4863fa/LICENSING.md), 2026-11-27).
+An example: [InfeKt-FM1](https://github.com/j0kerpack/InfeKt-FM1) (J0KERPACK) is GPL-3.0-only on fm1-base, links
+JieLi's Bluetooth libraries (`btctrler.a`, `btstack.a`, `wl_rf_common.a`), and grants that permission for all its
+GPL files in `LICENSE-ADDITIONAL-PERMISSION.md`; it publishes the MPL-2.0 platform files it built with beside the
+binary (README-SOURCE.md, 1.26.0, checked 2026-12-07).
 FM1 Open's app links a binary engine under a linking exception, and that engine may only be used on M-VAVE FM1 devices.
 Read [License](License.md) and each project's LICENSE before you mix code.
 
