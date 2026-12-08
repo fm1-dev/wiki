@@ -51,7 +51,8 @@ from the main loop. modd's WiFi can't run with Bluetooth either ("mutually exclu
   **[HW]** The central role works on hardware: FM1 Open V14 connected to an M-VAVE SMK-25 keyboard over BLE MIDI
   "with no problems at all" (u/AnyBloodyThing, r/MVaveFM1, 2026-12-06). The steps: long-press SEQ, scroll to
   BLUETOOTH / CLOCK, press SAVE; set BLE ROLE to HOST with K3 and press SAVE, which starts the scan; turn PRESETS to
-  the keyboard, choose CONNECT SELECTED, then press HOME.
+  the keyboard, choose CONNECT SELECTED, then press HOME. The SMK-25 mini itself runs an older JieLi chip, so FM-1
+  firmware won't run on it ([SMK-25 mini](SMK-25-mini.md)).
 - **The own stack.** Written from the Bluetooth Core spec (LE 1M only) and the MIDI Association's BLE-MIDI 1.0, in
   portable C without malloc. It runs in the radio's two interrupts (IRQ 45 and 29, priority 2, below audio) and hands
   data to the main loop through rings (fm1-base `docs/bt/BLE-STACK.md` §1, §3, §7). **[CODE]**
