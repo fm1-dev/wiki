@@ -139,6 +139,19 @@ renders, ring band set for 128), ~1.7% of the frames sent were repeats and recor
 larger band and ring fixed it on the reporter's unit ([zvenson/dinghy#13](https://github.com/zvenson/dinghy/issues/13),
 kurzhaar168, 2026-11-14, still open on 2026-11-26).
 
+**Recording with two clocks.** **[HW]** Because the FM-1 sends at its own crystal's rate (44,117.6 Hz), a DAW that
+records from the FM-1 but plays to another device (the computer's speakers) has two clocks to reconcile, and the
+recording gets frames dropped and repeated: from tens of frames to over a second at a time, several times in five
+minutes. Measured with test tones on every channel (DUB-1 2.0's experiment 1 on fm1-base 94bfb85, Ableton Live 12
+Lite on macOS, 2026-12-07/08, one unit): 30 incidents in 5 minutes at 10 channels, 8 at 8 channels, 4 in plain
+stereo. The fix on the computer: an aggregate device (macOS Audio MIDI Setup) with the FM-1 as its clock source and
+drift correction on the other device, used as the DAW's input and output. With it, 8 channels ran 5 minutes clean
+but for one 35-frame repeat. The other fix, fm1-base's `usb_audio_in_host_clock` (the FM-1 resamples to the
+computer's clock), cost over 20 points of CPU at 8 channels and overloaded a heavy DUB-1 piece; fm1-base allows it
+only on the stereo input and the app-filled path (`usb_audio_in_channels`), not with `usb_audio_channels` above 2.
+Every firmware with USB audio is affected in the same way, stereo included. A rare repeat of about 35 frames remained
+in every take, the aggregate's too: cause unknown. **[?]**
+
 **More channels.** **[HW]** `FELUCCA_UAC_CH` (fm1-base: `usb_audio_channels`) gives a USB input of 4, 6, 8 or 10
 channels of 16 bits at 44.1 kHz: the master on 1 and 2, the app's own on the rest. A 10-channel packet is 920 bytes,
 under full speed's 1023. LOOM-8 recorded 10 inputs on macOS with no gaps
