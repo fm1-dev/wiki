@@ -69,6 +69,12 @@ quadrature cycle, which differs between units. (felucca-bsp's current `fm1_input
 detent is one full quadrature cycle (4 transitions)" and keeps one rest state per knob. Both statements are kept
 here: if your unit differs, please report it.)
 
+**[CODE] [HW] A pitfall of learning the rests, and a fix (DUB-1 1.6.2, 2026-12-09).** On a unit whose click is one full quadrature cycle, a slow turn that pauses for a moment partway through a click sits on a state the decoder can take for a rest:
+- **Paused halfway** (the true rest's complement): the decoder adds it as a second rest, and from then on every click counts as two steps (2 transitions to the false rest, 2 more to the true one). DUB-1's PRESETS jumped two pieces a click until a later pause put it right, so the fault came and went.
+- **Paused a quarter of the way in:** the decoder can replace the rest with that state and then miss the click altogether.
+
+The fix: the first rest is still learnt after the short still time, but changing a learnt rest, or adding its complement, needs the knob still for about **1 s**. A full-cycle knob is mechanically unstable partway through a click, so it never sits there that long; a half-cycle knob rests on both states indefinitely, so it still learns its pair within its first second at the other rest. A host test with synthetic quadrature sequences reproduced both faults on the old decoder (pauses of 50 ms or more; 30 ms didn't, because DUB-1 scans at 10 kHz, ~1.1 ms a decoder frame, so its "25 ms" was about 44 ms), and the fix passed it and the owner's test on an FM-1 (one step a click on all seven knobs, fast turns unchanged). Code: DUB-1's `firmware/hal/fm1_input.h`, `FM1_RELEARN_FRAMES`.
+
 **The encoders are relative.** A firmware can't read a knob's position after a page change, only the next steps.
 
 ## MASTER
