@@ -27,6 +27,8 @@ The core's own cycle counter (`C0_TL_CKCNT`) counts only once bits 0–2 of `DBG
 counts show cache misses has not been tested **[?]**. Whether the bits are safe to leave on while an app runs is not
 known. TIMER4 always runs and needs nothing.
 
+**[HW]** A computer's time does not scale to the device by one factor. DUB-1 2.0's experiment 5 (2026-12-13, one FM-1 at 360 MHz on fm1-base, the voice running from RAM on the second core, TIMER4 around each stage, the heaviest block of ~10 s) timed a float virtual-analog voice and compared it with the same code timed on an Apple-silicon Mac. A whole-engine factor of about ×115 (device µs over Mac µs, from earlier pieces) predicted 210 µs a block (256 frames) for a voice with a 2-pole state-variable filter and 620-730 µs for the same voice with a 4-pole ladder filter (a serial chain with a soft clip in its loop). On the device both cost about **360 µs**. The Mac overlaps independent work and runs a serial chain relatively slowly, while the FM-1's in-order core pays per instruction; so serial code (ladders, feedback loops) comes out over by such a factor, and code with many independent operations under. Unison 2 (two ladders) measured about 650 µs, and four such voices as a chord about 1,210 µs. Count instructions or measure on the device before trusting a host figure (DUB-1's REPORT-exp5-va-voice.md, private; summary here).
+
 ## Flash, XIP and the instruction cache
 
 **[SDK]** The chip runs code from flash through an instruction cache (XIP). **[CODE]** Every open firmware does

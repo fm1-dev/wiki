@@ -198,6 +198,12 @@ from the main loop. modd's WiFi can't run with Bluetooth either ("mutually exclu
 - **Getting the password in:** Optimist's installer asks for it after installing a WiFi build and sends it once;
   fm1-base and fm1-radio use `fm1_remote.py wifi join SSID PASSWORD` over USB, or the keys. **[CODE]**
 - **Not found anywhere:** OSC, RTP-MIDI, firmware updates over WiFi, network time, a web server on fm1-base's stacks.
+- **Found while building DUB-1 2.0's link test** (2026-12-13, fm1-base's own stack and its simulator; not yet on hardware):
+  - If an app keeps the radio records in RAM only (no flash writes), MODE AP makes up its network name and password at random on every boot. The app must set them itself, and clients rejoin by name after each boot. **[CODE]**
+  - The access point relays group (multicast) frames between its clients, so one UDP multicast message reaches every unit; with up to 4 clients, two more FM-1s and a computer fit. **[CODE]**
+  - When two Link sessions meet, the established one's tempo wins: in the simulator a client that asked for 110 BPM got the unit's 120. **[CODE]**
+  - fm1-base's simulator advances its clock in 1 ms steps, so phase can't be judged below about 0.5 ms there, and it runs one app, not two. **[CODE]**
+  - MODE JANK, Link and MODE AP together took about 10.4 KB more .data/.bss in that build. **[CODE]**
 
 ### Measured on WiFi
 
